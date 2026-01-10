@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mini Baseball</title>
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0b1c2d;
+  color: white;
+  text-align: center;
+}
+#game {
+  padding: 20px;
+}
+.score {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+#result {
+  font-size: 28px;
+  margin: 20px 0;
+  min-height: 40px;
+}
+#bar {
+  position: relative;
+  height: 20px;
+  background: #333;
+  margin: 20px auto;
+  width: 80%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 10%;
+  background: #ffd700;
+}
+#hitZone {
+  position: absolute;
+  left: 45%;
+  top: 0;
+  width: 10%;
+  height: 100%;
+  background: #2ecc71;
+}
+button {
+  font-size: 22px;
+  padding: 15px 30px;
+  border-radius: 12px;
+  border: none;
+  background: #e74c3c;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+  <div class="score">
+    ⚾ S: <span id="s">0</span>
+    B: <span id="b">0</span>
+    O: <span id="o">0</span>
+  </div>
+
+  <div id="result">타이밍 맞춰 터치!</div>
+
+  <div id="bar">
+    <div id="hitZone"></div>
+    <div id="marker"></div>
+  </div>
+
+  <button onclick="swing()">스윙!</button>
+</div>
+
+<script>
+let strike = 0, ball = 0, out = 0;
+let pos = 0;
+let dir = 1;
+
+setInterval(() => {
+  pos += dir * 2;
+  if (pos > 90 || pos < 0) dir *= -1;
+  document.getElementById("marker").style.left = pos + "%";
+}, 20);
+
+function swing() {
+  if (pos > 45 && pos < 55) {
+    document.getElementById("result").innerText = "💥 홈런!!!";
+    strike = ball = out = 0;
+  } else if (pos > 35 && pos < 65) {
+    document.getElementById("result").innerText = "⚾ 스트라이크";
+    strike++;
+  } else {
+    document.getElementById("result").innerText = "❌ 볼";
+    ball++;
+  }
+
+  if (strike >= 3) {
+    out++;
+    strike = ball = 0;
+    document.getElementById("result").innerText = "🧤 삼진 아웃";
+  }
+
+  if (out >= 3) {
+    document.getElementById("result").innerText = "🔁 이닝 종료";
+    out = strike = ball = 0;
+  }
+
+  document.getElementById("s").innerText = strike;
+  document.getElementById("b").innerText = ball;
+  document.getElementById("o").innerText = out;
+}
+</script>
+
+</body>
+</html>
