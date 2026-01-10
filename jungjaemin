@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Baseball v2</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: white;
+  text-align: center;
+  background: url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Baseball_field_overview.svg") no-repeat center/cover;
+}
+
+#overlay {
+  background: rgba(0,0,0,0.6);
+  min-height: 100vh;
+}
+
+#top {
+  padding: 12px;
+  background: rgba(0,0,0,0.7);
+  font-size: 18px;
+}
+
+#result {
+  font-size: 26px;
+  margin: 15px 0;
+  min-height: 36px;
+}
+
+#pitchZone {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 20px auto;
+  border: 3px solid #fff;
+  border-radius: 8px;
+}
+
+.zone {
+  position: absolute;
+  width: 33%;
+  height: 33%;
+  border: 1px dashed rgba(255,255,255,0.4);
+}
+
+#bar {
+  position: relative;
+  width: 85%;
+  height: 22px;
+  background: #222;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#zone {
+  position: absolute;
+  left: 45%;
+  width: 10%;
+  height: 100%;
+  background: #2ecc71;
+}
+
+#marker {
+  position: absolute;
+  width: 8%;
+  height: 100%;
+  background: gold;
+  left: 0;
+}
+
+button {
+  font-size: 22px;
+  padding: 14px 40px;
+  border-radius: 14px;
+  border: none;
+  background: #e74c3c;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+<div id="overlay">
+
+<div id="top">
+⚾ 점수 <span id="score">0</span> |
+S <span id="s">0</span>
+B <span id="b">0</span>
+O <span id="o">0</span>
+</div>
+
+<div id="result">타이밍 맞춰 스윙!</div>
+
+<div id="pitchZone">
+  <div class="zone" style="top:0;left:0"></div>
+  <div class="zone" style="top:0;left:33%"></div>
+  <div class="zone" style="top:0;left:66%"></div>
+  <div class="zone" style="top:33%;left:0"></div>
+  <div class="zone" style="top:33%;left:33%"></div>
+  <div class="zone" style="top:33%;left:66%"></div>
+  <div class="zone" style="top:66%;left:0"></div>
+  <div class="zone" style="top:66%;left:33%"></div>
+  <div class="zone" style="top:66%;left:66%"></div>
+</div>
+
+<div id="bar">
+  <div id="zone"></div>
+  <div id="marker"></div>
+</div>
+
+<button onclick="swing()">스윙</button>
+
+<audio id="hrSound">
+  <source src="https://actions.google.com/sounds/v1/crowds/baseball_hit_and_cheer.ogg">
+</audio>
+
+</div>
+
+<script>
+let strike=0, ball=0, out=0, score=0;
+let pos=0, dir=1;
+
+setInterval(()=>{
+  pos += dir*2;
+  if(pos>92||pos<0) dir*=-1;
+  marker.style.left = pos+"%";
+},20);
+
+function swing(){
+  if(pos>45 && pos<55){
+    score++;
+    hrSound.play();
+    result.innerText="💥 홈런!!!";
+    strike=ball=0;
+  }else if(pos>35 && pos<65){
+    strike++;
+    result.innerText="⚾ 스트라이크";
+  }else{
+    ball++;
+    result.innerText="❌ 볼";
+  }
+
+  if(strike>=3){
+    out++;
+    strike=ball=0;
+    result.innerText="🧤 삼진 아웃";
+  }
+
+  scoreEl();
+}
+
+function scoreEl(){
+  score.innerText=score;
+  s.innerText=strike;
+  b.innerText=ball;
+  o.innerText=out;
+}
+</script>
+
+</body>
+</html>
